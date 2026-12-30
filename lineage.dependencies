@@ -1,0 +1,50 @@
+[
+  {
+    "remote": "github",
+    "repository": "thaliban04/device_infinix_X6833B-kernel",
+    "target_path": "device/infinix/X6833B-kernel",
+    "branch": "16.2"
+  },
+  {
+    "remote": "github",
+    "repository": "thaliban04/vendor_infinix_X6833B",
+    "target_path": "vendor/infinix/X6833B",
+    "branch": "16.2"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_device_millennium_common-kernel",
+    "target_path": "device/millennium/common-kernel",
+    "branch": "sixteen-qpr2"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_hardware_mediatek",
+    "target_path": "hardware/mediatek",
+    "branch": "sixteen"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_hardware_millennium",
+    "target_path": "hardware/millennium",
+    "branch": "sixteen"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_device_mediatek_sepolicy_vndr",
+    "target_path": "device/mediatek/sepolicy_vndr",
+    "branch": "sixteen-qpr2-rebase"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_vendor_mediatek_ims",
+    "target_path": "vendor/mediatek/ims",
+    "branch": "sixteen-oem"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_vendor_sony_dolby",
+    "target_path": "vendor/sony/dolby",
+    "branch": "sixteen-redesign"
+  }
+]

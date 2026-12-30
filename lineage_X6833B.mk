@@ -1,5 +1,6 @@
 #
 # Copyright (C) 2026 Project CiRCLE
+# Copyright (C) 2026 AxionAOSP
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -11,14 +12,18 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device makefile.
 $(call inherit-product, device/infinix/X6833B/device.mk)
 
-# Inherit some common Project CiRCLE stuff.
-$(call inherit-product, vendor/circle/config/common_full_phone.mk)
+# Inherit some common AxionOS / LineageOS stuff.
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Project CiRCLE Specific Flags
-CIRCLE_MAINTAINER := akif
+# AxionOS Specific Flags
+AXION_MAINTAINER := thaliban04
+AXION_CAMERA_REAR_INFO := 64,2
+AXION_CAMERA_FRONT_INFO := 16
+TARGET_SCREEN_HEIGHT := 2460
+TARGET_SCREEN_WIDTH := 1080
 
 BOARD_VENDOR := Infinix
-PRODUCT_NAME := circle_X6833B
+PRODUCT_NAME := lineage_X6833B
 PRODUCT_DEVICE := X6833B
 PRODUCT_MANUFACTURER := INFINIX
 PRODUCT_BRAND := Infinix

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Infinix Note 30 (X6833B) Device, Vendor & Prebuilt Kernel (with Chiro-kernelku GKI Image.gz) -->
+  <project path="device/infinix/X6833B"
+           name="thaliban04/device_infinix_X6833B"
+           remote="github"
+           revision="16.2" />
+
+  <project path="vendor/infinix/X6833B"
+           name="thaliban04/vendor_infinix_X6833B"
+           remote="github"
+           revision="16.2" />
+
+  <project path="device/infinix/X6833B-kernel"
+           name="thaliban04/device_infinix_X6833B-kernel"
+           remote="github"
+           revision="16.2" />
+
+  <!-- Kernel headers required by LineageOS/AxionOS Soong generator -->
+  <project path="device/millennium/common-kernel"
+           name="MillenniumOSS/android_device_millennium_common-kernel"
+           remote="github"
+           revision="sixteen-qpr2" />
+
+  <!-- MediaTek & Transsion/Millennium Dependencies (Android 16 QPR2 / lineage-23.2) -->
+  <project path="hardware/mediatek"
+           name="MillenniumOSS/android_hardware_mediatek"
+           remote="github"
+           revision="sixteen" />
+
+  <project path="hardware/millennium"
+           name="MillenniumOSS/android_hardware_millennium"
+           remote="github"
+           revision="sixteen" />
+
+  <project path="device/mediatek/sepolicy_vndr"
+           name="MillenniumOSS/android_device_mediatek_sepolicy_vndr"
+           remote="github"
+           revision="sixteen-qpr2-rebase" />
+
+  <project path="vendor/mediatek/ims"
+           name="MillenniumOSS/android_vendor_mediatek_ims"
+           remote="github"
+           revision="sixteen-oem" />
+
+  <project path="vendor/sony/dolby"
+           name="MillenniumOSS/android_vendor_sony_dolby"
+           remote="github"
+           revision="sixteen-redesign" />
+</manifest>

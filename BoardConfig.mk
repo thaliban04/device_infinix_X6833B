@@ -86,9 +86,9 @@ BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
 # Display
 TARGET_SCREEN_DENSITY := 480
 
-# Kernel
+# Kernel (Prebuilt Chiro-kernelku GKI 5.10.276)
 TARGET_NO_KERNEL_OVERRIDE := true
-LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz
+LOCAL_KERNEL := $(KERNEL_PATH)/Image.gz
 PRODUCT_COPY_FILES += \
 	$(LOCAL_KERNEL):kernel
 
