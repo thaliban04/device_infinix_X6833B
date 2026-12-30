@@ -13,10 +13,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/infinix/X6833B/device.mk)
 
 # Inherit some common AxionOS / LineageOS stuff.
+TARGET_DISABLE_EPPE := true
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # AxionOS Specific Flags
 AXION_MAINTAINER := thaliban04
+AXION_PROCESSOR := MediaTek_Helio_G99
 AXION_CAMERA_REAR_INFO := 64,2
 AXION_CAMERA_FRONT_INFO := 16
 TARGET_SCREEN_HEIGHT := 2460
