@@ -1,0 +1,26 @@
+diff --git a/core/java/android/app/ActivityThread.java b/core/java/android/app/ActivityThread.java
+index 917244158..8cf69b7ac 100644
+--- a/core/java/android/app/ActivityThread.java
++++ b/core/java/android/app/ActivityThread.java
+@@ -8219,7 +8219,7 @@ public final class ActivityThread extends ClientTransactionHandler
+             try {
+                 int animStyle = Settings.System.getInt(
+                         appContext.getContentResolver(),
+-                        "system_animation_style", 0);
++                        "system_animation_style", 4);
+                 if (animStyle == 4) {
+                     AnimationUtils.ActivityAnimations.preload();
+                 }
+diff --git a/core/java/android/view/animation/AnimationUtils.java b/core/java/android/view/animation/AnimationUtils.java
+index 38b03e859..9adf140d5 100644
+--- a/core/java/android/view/animation/AnimationUtils.java
++++ b/core/java/android/view/animation/AnimationUtils.java
+@@ -272,7 +272,7 @@ public class AnimationUtils {
+ 
+         int animStyle = Settings.System.getInt(
+                 context.getContentResolver(),
+-                "system_animation_style", 0);
++                "system_animation_style", 4);
+         if (animStyle != lastAnimStyle) {
+             clearCachedAnimations();
+             lastAnimStyle = animStyle;

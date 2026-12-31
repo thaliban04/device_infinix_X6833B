@@ -36,3 +36,12 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 # Disable activity anim perf override so MD3 Spring & UI transitions stay smooth
 PERF_ANIM_OVERRIDE := false
+
+# Lighter blur algorithm for Helio G99 / Mali-G57 smoothness (Hybrid Rendering + Vulkan toggle untouched!)
+TARGET_LOW_END_BLUR := true
+
+
+
+# Maintainer credit
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.lunaris.maintainer=thaliban04

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lunaris_device_message">Infinix Note 30</string>
+    <string name="lunaris_processor_code_message">MediaTek Helio G99</string>
+    <string name="lunaris_battery_type_message">5000 mAh</string>
+    <string name="lunaris_screen_message">1080 × 2460, 120 Hz</string>
+</resources>
