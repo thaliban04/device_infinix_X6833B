@@ -1,0 +1,18 @@
+diff --git a/src/com/android/launcher3/views/OptionsPopupView.java b/src/com/android/launcher3/views/OptionsPopupView.java
+index a7489e5..e6f9b02 100644
+--- a/src/com/android/launcher3/views/OptionsPopupView.java
++++ b/src/com/android/launcher3/views/OptionsPopupView.java
+@@ -273,12 +273,7 @@ public class OptionsPopupView<T extends Context & ActivityContext> extends Arrow
+                 R.drawable.ic_setting,
+                 LAUNCHER_SETTINGS_BUTTON_TAP_OR_LONGPRESS,
+                 OptionsPopupView::startSettings));
+-        options.add(new OptionItem(launcher,
+-                R.string.atmosphere_effects_title,
+-                R.drawable.ic_atmosphere,
+-                IGNORE,
+-                OptionsPopupView::startAtmosphereEffects));
+-        if (WIDGETS_ENABLED && !LauncherPrefs.WORKSPACE_LOCK.get(launcher)) {
++if (WIDGETS_ENABLED && !LauncherPrefs.WORKSPACE_LOCK.get(launcher)) {
+             options.add(new OptionItem(launcher,
+                     R.string.widget_button_text,
+                     R.drawable.ic_widget,

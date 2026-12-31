@@ -1,0 +1,53 @@
+diff --git a/res/values/lunaris_strings.xml b/res/values/lunaris_strings.xml
+index c17919c..e8d7a35 100644
+--- a/res/values/lunaris_strings.xml
++++ b/res/values/lunaris_strings.xml
+@@ -3246,6 +3246,8 @@
+     <string name="hybrid_rendering_apps_summary">Other apps use OpenGL</string>
+     <string name="hybrid_rendering_vulkan_composition">Use Vulkan for system composition</string>
+     <string name="hybrid_rendering_vulkan_composition_summary">May improve frame pacing with background blur on supported devices. Restart to apply changes.</string>
++    <string name="hybrid_rendering_vdec_force_cc">Force video color conversion (Experimental)</string>
++    <string name="hybrid_rendering_vdec_force_cc_summary">Forces MediaTek video decoder to convert output format. Enable this before testing Vulkan system composition to prevent video soft reboots. Restart to apply changes.</string>
+     <string name="hybrid_rendering_footer">Changing a selection closes the affected running app. SystemUI restarts automatically. Other apps use the new setting the next time they open. Apps use OpenGL if Vulkan is unavailable. To retry Vulkan after a startup crash, turn Hybrid Rendering off and back on.</string>
+     <string name="hybrid_rendering_save_failed">Could not save app selection</string>
+ 
+diff --git a/res/xml/hybrid_rendering.xml b/res/xml/hybrid_rendering.xml
+index 9dad5f8..ff08346 100644
+--- a/res/xml/hybrid_rendering.xml
++++ b/res/xml/hybrid_rendering.xml
+@@ -41,6 +41,12 @@
+         android:summary="@string/hybrid_rendering_vulkan_composition_summary"
+         android:defaultValue="false" />
+ 
++    <org.lunaris.settings.preferences.SystemPropertySwitchPreference
++        android:key="persist.sys.mtk.vdec_force_cc"
++        android:title="@string/hybrid_rendering_vdec_force_cc"
++        android:summary="@string/hybrid_rendering_vdec_force_cc_summary"
++        android:defaultValue="false" />
++
+     <com.android.settingslib.widget.FooterPreference
+         android:key="hybrid_rendering_footer"
+         android:title="@string/hybrid_rendering_footer"
+diff --git a/src/org/lunaris/settings/fragments/miscellaneous/HybridRenderingSettings.kt b/src/org/lunaris/settings/fragments/miscellaneous/HybridRenderingSettings.kt
+index e79547f..a4d2a51 100644
+--- a/src/org/lunaris/settings/fragments/miscellaneous/HybridRenderingSettings.kt
++++ b/src/org/lunaris/settings/fragments/miscellaneous/HybridRenderingSettings.kt
+@@ -38,6 +38,10 @@ class HybridRenderingSettings : SettingsPreferenceFragment() {
+             SystemRestartUtils.showSystemRestartDialog(requireContext())
+             true
+         }
++        findPreference<Preference>(KEY_VDEC_FORCE_CC)!!.setOnPreferenceChangeListener { _, _ ->
++            SystemRestartUtils.showSystemRestartDialog(requireContext())
++            true
++        }
+         appsPreference = findPreference<Preference>(Global.HYBRID_RENDERING_APPS)!!
+         appsPreference.setOnPreferenceClickListener {
+             pickApps()
+@@ -111,6 +115,7 @@ class HybridRenderingSettings : SettingsPreferenceFragment() {
+ 
+     companion object {
+         private const val KEY_VULKAN_COMPOSITION = "persist.sys.sf.force_vulkan"
++        private const val KEY_VDEC_FORCE_CC = "persist.sys.mtk.vdec_force_cc"
+ 
+         @JvmField
+         val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.hybrid_rendering)

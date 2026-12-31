@@ -1,0 +1,14 @@
+diff --git a/config.mk b/config.mk
+index a25daf8..005cf2d 100644
+--- a/config.mk
++++ b/config.mk
+@@ -162,8 +162,7 @@ PRODUCT_PACKAGES += \
+     ImmersiveNavigationOverlay
+ 
+ PRODUCT_PACKAGES += \
+-    SwitchSmile \
+-    NOSAtmosphereEffect
++    SwitchSmile
+ 
+ # QS
+ PRODUCT_PACKAGES += \

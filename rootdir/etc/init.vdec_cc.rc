@@ -1,0 +1,7 @@
+# Bridge Settings toggle (system_app -> persist.sys.*) to MediaTek C2 vendor prop.
+# Runs in system_ext init (coredomain) so Treble SELinux allows setting vendor_restricted_prop.
+on property:persist.sys.mtk.vdec_force_cc=true
+    setprop vendor.mtk.c2.vdec.force.output.cc 1
+
+on property:persist.sys.mtk.vdec_force_cc=false
+    setprop vendor.mtk.c2.vdec.force.output.cc 0
