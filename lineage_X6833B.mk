@@ -1,6 +1,6 @@
 #
 # Copyright (C) 2026 Project CiRCLE
-# Copyright (C) 2026 AxionAOSP
+# Copyright (C) 2026 Lunaris-AOSP
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -12,18 +12,15 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device makefile.
 $(call inherit-product, device/infinix/X6833B/device.mk)
 
-# Inherit some common AxionOS / LineageOS stuff.
+# Inherit common Lunaris-AOSP / LineageOS stuff.
+WITH_GMS := true
+LUNARIS_BUILD_TYPE := Community
 TARGET_DISABLE_EPPE := true
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# AxionOS Specific Flags
-AXION_MAINTAINER := thaliban04
-AXION_PROCESSOR := MediaTek_Helio_G99
-AXION_CAMERA_REAR_INFO := 64,2
-AXION_CAMERA_FRONT_INFO := 16
+# Device properties
 TARGET_SCREEN_HEIGHT := 2460
 TARGET_SCREEN_WIDTH := 1080
-
 BOARD_VENDOR := Infinix
 PRODUCT_NAME := lineage_X6833B
 PRODUCT_DEVICE := X6833B
@@ -35,10 +32,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-transsion
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceName=X6833B \
-    BuildFingerprint=Infinix/X6833B-GL/Infinix-X6833B:14/UP1A.231005.007/240703V808:user/release-keys
+    BuildFingerprint=Infinix/X6833B-GL/Infinix-X6833B:14/UP1A.231005.007/250217V908:user/release-keys
 
-# Time
-LINEAGE_VERSION_APPEND_TIME_OF_DAY := true
-
-# Enable activity open override fix for low-end devices or devices affected by activity open/exit freezing issue
-PERF_ANIM_OVERRIDE := true
+# Disable activity anim perf override so MD3 Spring & UI transitions stay smooth
+PERF_ANIM_OVERRIDE := false

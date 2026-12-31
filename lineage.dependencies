@@ -3,13 +3,13 @@
     "remote": "github",
     "repository": "thaliban04/device_infinix_X6833B-kernel",
     "target_path": "device/infinix/X6833B-kernel",
-    "branch": "16.2"
+    "branch": "lunaris-16.2"
   },
   {
     "remote": "github",
     "repository": "thaliban04/vendor_infinix_X6833B",
     "target_path": "vendor/infinix/X6833B",
-    "branch": "16.2"
+    "branch": "lunaris-16.2"
   },
   {
     "remote": "github",
