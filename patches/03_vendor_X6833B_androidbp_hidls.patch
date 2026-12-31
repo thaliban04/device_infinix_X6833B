@@ -1,0 +1,144 @@
+diff --git a/Android.bp b/Android.bp
+index 4c61881..9fb0fcf 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -28567,33 +28567,7 @@ cc_prebuilt_library_shared {
+     soc_specific: true,
+ }
+ 
+-cc_prebuilt_library_shared {
+-    name: "vendor.mediatek.hardware.lbs@1.0",
+-    owner: "infinix",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/vendor.mediatek.hardware.lbs@1.0.so",
+-            ],
+-            shared_libs: [
+-                "libhidlbase",
+-                "liblog",
+-                "libutils",
+-                "libcutils",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
++// Disabled duplicate prebuilt vendor.mediatek.hardware.lbs@1.0; provided by hardware/mediatek/interfaces
+ 
+ cc_prebuilt_library_shared {
+     name: "vendor.mediatek.hardware.mmagent@1.0",
+@@ -28869,101 +28843,11 @@ cc_prebuilt_library_shared {
+     soc_specific: true,
+ }
+ 
+-cc_prebuilt_library_shared {
+-    name: "vendor.mediatek.hardware.mtkradioex@2.0",
+-    owner: "infinix",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mtkradioex@2.0.so",
+-            ],
+-            shared_libs: [
+-                "android.hardware.radio@1.0",
+-                "android.hardware.radio@1.1",
+-                "android.hardware.radio@1.2",
+-                "android.hardware.radio@1.4",
+-                "android.hardware.radio@1.5",
+-                "android.hidl.safe_union@1.0",
+-                "libhidlbase",
+-                "liblog",
+-                "libutils",
+-                "libcutils",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
++// Disabled duplicate prebuilt vendor.mediatek.hardware.mtkradioex@2.0; provided by hardware/mediatek/interfaces
+ 
+-cc_prebuilt_library_shared {
+-    name: "vendor.mediatek.hardware.mtkradioex@3.0",
+-    owner: "infinix",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so",
+-            ],
+-            shared_libs: [
+-                "android.hardware.radio@1.0",
+-                "android.hardware.radio@1.1",
+-                "android.hardware.radio@1.2",
+-                "android.hardware.radio@1.4",
+-                "android.hardware.radio@1.5",
+-                "android.hidl.safe_union@1.0",
+-                "libhidlbase",
+-                "liblog",
+-                "libutils",
+-                "libcutils",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
++// Disabled duplicate prebuilt vendor.mediatek.hardware.mtkradioex@3.0; provided by hardware/mediatek/interfaces
+ 
+-cc_prebuilt_library_shared {
+-    name: "vendor.mediatek.hardware.netdagent@1.0",
+-    owner: "infinix",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so",
+-            ],
+-            shared_libs: [
+-                "libhidlbase",
+-                "liblog",
+-                "libutils",
+-                "libcutils",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
++// Disabled duplicate prebuilt vendor.mediatek.hardware.netdagent@1.0; provided by hardware/mediatek/interfaces
+ 
+ cc_prebuilt_library_shared {
+     name: "vendor.mediatek.hardware.neuropilot.agent@1.0",

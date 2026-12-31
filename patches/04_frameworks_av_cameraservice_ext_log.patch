@@ -1,0 +1,26 @@
+diff --git a/services/camera/libcameraservice/ext/CameraServiceExtFactory.cpp b/services/camera/libcameraservice/ext/CameraServiceExtFactory.cpp
+index 6f60334..e8fa545 100644
+--- a/services/camera/libcameraservice/ext/CameraServiceExtFactory.cpp
++++ b/services/camera/libcameraservice/ext/CameraServiceExtFactory.cpp
+@@ -30,7 +30,7 @@ void CameraServiceExtFactory::ensureLoaded() {
+     const char* libPath = "system_ext/lib64/libcsextimpl.so";
+     void* handle = dlopen(libPath, RTLD_NOW);
+     if (handle == nullptr) {
+-        ALOGE("CameraServiceExtFactory: dlopen failed: %s", dlerror());
++        ALOGI("CameraServiceExtFactory: optional extension not present: %s", dlerror());
+         return;
+     }
+     ALOGI("CameraServiceExtFactory: dlopen succeeded, handle=%p", handle);
+@@ -96,7 +96,11 @@ int CameraServiceExtFactory::onTransact(uint32_t code, const Parcel& data, Parce
+         ensureLoaded();
+ 
+         if (sFactoryObject == nullptr || sOnTransactFunc == nullptr) {
+-            ALOGE("CameraServiceExtFactory::onTransact: extension not loaded");
++            static bool sLoggedMissing = false;
++            if (!sLoggedMissing) {
++                ALOGI("CameraServiceExtFactory::onTransact: optional extension not loaded");
++                sLoggedMissing = true;
++            }
+             return -1;
+         }
+ 

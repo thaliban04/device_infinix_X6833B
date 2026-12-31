@@ -153,7 +153,7 @@ ro.vendor.mtk_log_hide_gps=1
 
 # HWUI
 debug.hwui.target_cpu_time_percent=30
-debug.hwui.use_hint_manager=true
+debug.hwui.use_hint_manager=false
 
 # IncrementalFS
 ro.incremental.enable=yes
@@ -173,7 +173,6 @@ ro.vendor.md_auto_setup_ims=1
 ro.vendor.mtk_data_config=1
 
 # IncrementalFS
-ro.incremental.enable=yes
 
 # Keymaster
 ro.crypto.volume.filenames_mode=aes-256-cts
@@ -187,14 +186,13 @@ ro.lmk.debug=false
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
 ro.lmk.psi_complete_stall_ms=150
-ro.lmk.swap_free_low_percentage=20
+ro.lmk.swap_free_low_percentage=15
 ro.lmk.swap_util_max=90
-ro.lmk.thrashing_limit=25
+ro.lmk.thrashing_limit=40
 ro.lmk.thrashing_limit_decay=50
 
 # Media
 media.c2.hal.selection=aidl
-debug.mediatek.disp_decompress=1
 debug.stagefright.c2inputsurface=-1
 media.c2.dmabuf.padding=3072
 ro.vendor.jpeg_decode_sw_opt=1
@@ -210,7 +208,6 @@ ro.vendor.mediatek.version.branch=alps-mp-s0.mp1
 ro.vendor.mediatek.version.release=alps-mp-s0.mp1.rc-V15.240_reallytek.s0mp1rc.k61v1.64.bsp_P47
 ro.vendor.mgk_name=mgk_64_entry_level_k510
 ro.vendor.mtk_prefer_64bit_proc=0
-ro.vendor.mtk_widevine_drm_l1_support=1
 
 # Misc
 ro.vendor.pref_scale_enable_cfg=1
@@ -224,11 +221,8 @@ persist.vendor.factory.GB2312=no
 ro.netflix.bsp_rev=MTK6789-35965-1
 ro.vendor.efuse_writer_enable=1
 ro.vendor.mml.mtk_mml_support=0
-ro.vendor.mtk_aal_support=1
-ro.vendor.mtk_fast_charging_support=1
 ro.vendor.mtk_gwsd_capability=1
 ro.vendor.mtk_mvpu_security_support=0
-ro.vendor.mtk_ovl_bringup=0
 ro.vendor.mtk_wfd_support=1
 
 # Neural Networks
@@ -251,7 +245,6 @@ vendor.perf.framepacing.enable=1
 # Radio
 persist.radio.multisim.config=dsds
 persist.vendor.md_c2k_cap_dep_check=0
-persist.vendor.mdrsra_v2_support=1
 persist.vendor.mims_support=2
 persist.vendor.mtk_sim_switch_policy=2
 persist.vendor.radio.fd.counter=150
@@ -293,7 +286,6 @@ remote_provisioning.hostname=remoteprovisioning.googleapis.com
 ro.vendor.mtk.sensor.support=yes
 
 # SoC
-ro.soc.manufacturer=Mediatek
 ro.soc.model=MT6789V/CD
 
 # SurfaceFlinger

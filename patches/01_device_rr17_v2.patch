@@ -1,0 +1,264 @@
+diff --git a/AndroidProducts.mk b/AndroidProducts.mk
+index eb068f9..36b7471 100644
+--- a/AndroidProducts.mk
++++ b/AndroidProducts.mk
+@@ -1,8 +1,9 @@
+ #
+ # Copyright (C) 2026 Project CiRCLE
++# Copyright (C) 2026 Resurrected Remix OS
+ #
+ # SPDX-License-Identifier: Apache-2.0
+ #
+ 
+ PRODUCT_MAKEFILES := \
+-    $(LOCAL_DIR)/circle_X6833B.mk
++    $(LOCAL_DIR)/rr_X6833B.mk
+diff --git a/BoardConfig.mk b/BoardConfig.mk
+index 1f17f62..f4a494c 100644
+--- a/BoardConfig.mk
++++ b/BoardConfig.mk
+@@ -88,7 +88,7 @@ TARGET_SCREEN_DENSITY := 480
+ 
+ # Kernel
+ TARGET_NO_KERNEL_OVERRIDE := true
+-LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz
++LOCAL_KERNEL := $(KERNEL_PATH)/Image.gz
+ PRODUCT_COPY_FILES += \
+ 	$(LOCAL_KERNEL):kernel
+ 
+diff --git a/configs/properties/product.prop b/configs/properties/product.prop
+index 421afe8..640b490 100644
+--- a/configs/properties/product.prop
++++ b/configs/properties/product.prop
+@@ -15,7 +15,6 @@ bluetooth.profile.pan.nap.enabled?=true
+ bluetooth.profile.pan.panu.enabled?=true
+ bluetooth.profile.pbap.server.enabled?=true
+ bluetooth.profile.sap.server.enabled?=true
+-bluetooth.profile.sap.server.enabled?=true
+ 
+ # F2FS
+ persist.fsck.disable_linear_lookup=on
+diff --git a/configs/properties/system.prop b/configs/properties/system.prop
+index b19dd5e..7a771af 100644
+--- a/configs/properties/system.prop
++++ b/configs/properties/system.prop
+@@ -9,7 +9,7 @@ ro.config.system_vol_default=15
+ ro.config.vc_call_vol_steps=9
+ 
+ # Blur
+-ro.sf.blurs_are_expensive=1
++# ro.sf.blurs_are_expensive=1
+ ro.surface_flinger.supports_background_blur=1
+ 
+ # Camera
+diff --git a/configs/properties/vendor.prop b/configs/properties/vendor.prop
+index 9a6f6cd..087404e 100644
+--- a/configs/properties/vendor.prop
++++ b/configs/properties/vendor.prop
+@@ -153,7 +153,7 @@ ro.vendor.mtk_log_hide_gps=1
+ 
+ # HWUI
+ debug.hwui.target_cpu_time_percent=30
+-debug.hwui.use_hint_manager=true
++debug.hwui.use_hint_manager=false
+ 
+ # IncrementalFS
+ ro.incremental.enable=yes
+@@ -173,7 +173,6 @@ ro.vendor.md_auto_setup_ims=1
+ ro.vendor.mtk_data_config=1
+ 
+ # IncrementalFS
+-ro.incremental.enable=yes
+ 
+ # Keymaster
+ ro.crypto.volume.filenames_mode=aes-256-cts
+@@ -187,14 +186,13 @@ ro.lmk.debug=false
+ ro.lmk.kill_heaviest_task=true
+ ro.lmk.kill_timeout_ms=100
+ ro.lmk.psi_complete_stall_ms=150
+-ro.lmk.swap_free_low_percentage=20
++ro.lmk.swap_free_low_percentage=15
+ ro.lmk.swap_util_max=90
+-ro.lmk.thrashing_limit=25
++ro.lmk.thrashing_limit=40
+ ro.lmk.thrashing_limit_decay=50
+ 
+ # Media
+ media.c2.hal.selection=aidl
+-debug.mediatek.disp_decompress=1
+ debug.stagefright.c2inputsurface=-1
+ media.c2.dmabuf.padding=3072
+ ro.vendor.jpeg_decode_sw_opt=1
+@@ -210,7 +208,6 @@ ro.vendor.mediatek.version.branch=alps-mp-s0.mp1
+ ro.vendor.mediatek.version.release=alps-mp-s0.mp1.rc-V15.240_reallytek.s0mp1rc.k61v1.64.bsp_P47
+ ro.vendor.mgk_name=mgk_64_entry_level_k510
+ ro.vendor.mtk_prefer_64bit_proc=0
+-ro.vendor.mtk_widevine_drm_l1_support=1
+ 
+ # Misc
+ ro.vendor.pref_scale_enable_cfg=1
+@@ -224,11 +221,8 @@ persist.vendor.factory.GB2312=no
+ ro.netflix.bsp_rev=MTK6789-35965-1
+ ro.vendor.efuse_writer_enable=1
+ ro.vendor.mml.mtk_mml_support=0
+-ro.vendor.mtk_aal_support=1
+-ro.vendor.mtk_fast_charging_support=1
+ ro.vendor.mtk_gwsd_capability=1
+ ro.vendor.mtk_mvpu_security_support=0
+-ro.vendor.mtk_ovl_bringup=0
+ ro.vendor.mtk_wfd_support=1
+ 
+ # Neural Networks
+@@ -251,7 +245,6 @@ vendor.perf.framepacing.enable=1
+ # Radio
+ persist.radio.multisim.config=dsds
+ persist.vendor.md_c2k_cap_dep_check=0
+-persist.vendor.mdrsra_v2_support=1
+ persist.vendor.mims_support=2
+ persist.vendor.mtk_sim_switch_policy=2
+ persist.vendor.radio.fd.counter=150
+@@ -293,12 +286,10 @@ remote_provisioning.hostname=remoteprovisioning.googleapis.com
+ ro.vendor.mtk.sensor.support=yes
+ 
+ # SoC
+-ro.soc.manufacturer=Mediatek
+ ro.soc.model=MT6789V/CD
+ 
+ # SurfaceFlinger
+ debug.sf.auto_latch_unsignaled=0
+-debug.sf.disable_client_composition_cache=1
+ debug.sf.high_fps_early_gl_phase_offset_ns=-12666667
+ debug.sf.high_fps_early_phase_offset_ns=-12666667
+ debug.sf.high_fps_late_app_phase_offset_ns=-8000000
+diff --git a/rootdir/etc/init/hw/init.mt6789.power.rc b/rootdir/etc/init/hw/init.mt6789.power.rc
+index a0c9c62..8ebfd06 100644
+--- a/rootdir/etc/init/hw/init.mt6789.power.rc
++++ b/rootdir/etc/init/hw/init.mt6789.power.rc
+@@ -106,7 +106,7 @@ on property:sys.boot_completed=1
+ 
+     # Enable ZRAM on boot_complete
+     swapon_all /vendor/etc/fstab.mt6789
+-    write /proc/sys/vm/swappiness 60
++    write /proc/sys/vm/swappiness 80
+ 
+     write /sys/devices/platform/soc/11270000.ufshci/clkgate_enable 1
+     write /proc/sys/kernel/sched_migration_cost_ns 200000
+@@ -124,11 +124,14 @@ on property:sys.boot_completed=1
+     write /dev/cpuctl/rt/cpu.shares 20480
+ 
+     # system
++    write /dev/cpuctl/system/cpu.uclamp.latency_sensitive 1
++    write /dev/cpuctl/system/cpu.uclamp.max max
++    write /dev/cpuctl/system/cpu.uclamp.min 0
+     write /dev/cpuctl/system/cpu.shares 20480
+ 
+     # system-background
+     # cap the max utilisation for system-background tasks to save power.
+-    write /dev/cpuctl/system/cpu.uclamp.latency_sensitive 0
++    write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
+     write /dev/cpuctl/system-background/cpu.uclamp.max 60
+     write /dev/cpuctl/system-background/cpu.uclamp.min 0
+     write /dev/cpuctl/system-background/cpu.shares 1024
+diff --git a/sepolicy/vendor/genfs_contexts b/sepolicy/vendor/genfs_contexts
+index 1681a27..ae38912 100644
+--- a/sepolicy/vendor/genfs_contexts
++++ b/sepolicy/vendor/genfs_contexts
+@@ -15,7 +15,7 @@ genfscon sysfs /devices/platform/11270000.ufshci/host0/target0:0:0/0:0:0:2/block
+ genfscon sysfs /devices/platform/11270000.ufshci/host0/target0:0:0/0:0:0:2/block/sdc/queue         u:object_r:sysfs_devices_block:s0
+ 
+ # Extcon
+-genfscon sysfs /devices/platform/extcon_usb                                                        u:object_r:sysfs_extcon:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/extcon_usb                                                        u:object_r:sysfs_extcon:s0
+ genfscon sysfs /devices/platform/extcon_usb1                                                       u:object_r:sysfs_extcon:s0
+ 
+ # Gesture
+@@ -44,23 +44,23 @@ genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt63
+ genfscon sysfs /devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery/wakeup34 u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11e01000.i2c/i2c-5/5-0034/11e01000.i2c:mt6375@34:mtk_gauge/power_supply/battery/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11e01000.i2c/i2c-5/5-0034/11e01000.i2c:mt6375@34:tcpc/tcpc/type_c_port0/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-09/mt6685-rtc/rtc/rtc0/alarmtimer.1.auto/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-09/mt6685-rtc/rtc/rtc0/alarmtimer.1.auto/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/1c804000.spmi/spmi-0/0-09/mt6685-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/1c015000.spmi/spmi-0/0-09/mt6685-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:auxadc/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:adc/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt635x-auxadc/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:auxadc/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:adc/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt635x-auxadc/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:auxadc/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11e01000.i2c/i2c-5/5-0034/11e01000.i2c:mt6375@34:auxadc/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/10026000.pwrap/10026000.pwrap:mt6359-pmic/mt635x-auxadc/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:main_pmic/mt635x-auxadc/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt6358-rtc/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:mt6358-pmic/mt6358-rtc/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:adc/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11e01000.i2c/i2c-5/5-0034/11e01000.i2c:mt6375@34:adc/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/10026000.pwrap/10026000.pwrap:mt6359-pmic/mt6359-rtc/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/10001000.consys/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/10001000.consys/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/1000d000.pwrap/1000d000.pwrap:main_pmic/mt6397-rtc/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/10238000.gce/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/10238000.gce/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/10800000.adsp_core0/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11016000.i2c5/i2c-5/5-0034/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/11016000.i2c5/i2c-5/5-004e/wakeup u:object_r:sysfs_wakeup:s0
+@@ -104,21 +104,21 @@ genfscon sysfs /devices/platform/1f000000.mdp/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/1f800000.mmlsys_config/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11211000.usb1/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0018/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11d01000.i2c/i2c-2/2-0010/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-4/4-0010/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11d05000.i2c/i2c-8/8-001a/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11d06000.i2c/i2c-9/9-001a/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/1a000000.camisp_legacy/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-04/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-05/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-09/mt6685-rtc/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/1e000000.adspsys/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-04/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-05/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-09/mt6685-rtc/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/1e000000.adspsys/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/1e980000.gce/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/1e990000.gce/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/platform/soc/1f800000.mmlsys_config/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/platform/soc/1f800000.mmlsys_config/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/virtual/input/input2/wakeup u:object_r:sysfs_wakeup:s0
+-genfscon sysfs /devices/virtual/power_supply/mtk-gauge/wakeup u:object_r:sysfs_wakeup:s0
++# Duplicate genfscon: genfscon sysfs /devices/virtual/power_supply/mtk-gauge/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/mtk_ctd/power_supply/mtk_charger_type/wakeup22 u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-3/3-0028/wakeup u:object_r:sysfs_wakeup:s0
+ genfscon sysfs /devices/platform/soc/11017000.i2c/i2c-5/5-0053/wakeup u:object_r:sysfs_wakeup:s0
+diff --git a/sepolicy/vendor/property.te b/sepolicy/vendor/property.te
+index fe0136c..b0b976d 100644
+--- a/sepolicy/vendor/property.te
++++ b/sepolicy/vendor/property.te
+@@ -2,7 +2,7 @@
+ vendor_public_prop(vendor_audioserver_prop);
+ 
+ # Dynamic sensor
+-vendor_internal_prop(vendor_dynamic_sensor_prop);
++# Duplicate in sepolicy_vndr (seventeen): vendor_internal_prop(vendor_dynamic_sensor_prop);
+ 
+ # NFC
+ vendor_internal_prop(vendor_nfc_prop);
+diff --git a/sepolicy/vendor/property_contexts b/sepolicy/vendor/property_contexts
+index 3e411eb..2f20c4c 100644
+--- a/sepolicy/vendor/property_contexts
++++ b/sepolicy/vendor/property_contexts
+@@ -14,10 +14,10 @@ RUNTIME_OVERRIDE_LOG_LEVEL                  u:object_r:exported_default_prop:s0
+ demo.                                       u:object_r:exported_default_prop:s0
+ 
+ # Display
+-ro.vendor.mtk_hdr_video_support             u:object_r:vendor_mtk_default_prop:s0
++# Duplicate in sepolicy_vndr: ro.vendor.mtk_hdr_video_support             u:object_r:vendor_mtk_default_prop:s0
+ 
+ # Dynamic sensor
+-vendor.dynamic_sensor.                          u:object_r:vendor_dynamic_sensor_prop:s0
++# Duplicate in sepolicy_vndr: vendor.dynamic_sensor.                          u:object_r:vendor_dynamic_sensor_prop:s0
+ 
+ # Fingerprint
+ persist.vendor.goodix.dump_data             u:object_r:vendor_fingerprint_prop:s0

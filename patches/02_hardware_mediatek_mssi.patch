@@ -1,0 +1,19 @@
+diff --git a/overlay/mssi.mk b/overlay/mssi.mk
+index bff1ce9..3e8d0d8 100644
+--- a/overlay/mssi.mk
++++ b/overlay/mssi.mk
+@@ -44,12 +44,12 @@ PRODUCT_PACKAGES += \
+ endif
+ endif
+ 
+-ifneq ($(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),34),)
++ifneq ($(if $(BOARD_SHIPPING_API_LEVEL),$(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),34)),)
+ PRODUCT_PACKAGES += \
+     MssiWifiQoSOverlay
+ endif
+ 
+-ifneq ($(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),202504),)
++ifneq ($(if $(BOARD_SHIPPING_API_LEVEL),$(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),202504)),)
+ PRODUCT_PACKAGES += \
+     MssiWifiCountryOverlay \
+     MssiWifiOweOverlay
