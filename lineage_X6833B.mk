@@ -14,6 +14,7 @@ $(call inherit-product, device/infinix/X6833B/device.mk)
 
 # Inherit some common AxionOS / LineageOS stuff.
 TARGET_DISABLE_EPPE := true
+BYPASS_CHARGE_SUPPORTED := true
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # AxionOS Specific Flags

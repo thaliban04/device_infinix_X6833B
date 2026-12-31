@@ -245,3 +245,14 @@ TARGET_KERNEL_SOURCE := $(COMMON_GKI_PATH)/kernel-headers
 
 # Inherit the proprietary files
 include vendor/infinix/X6833B/BoardConfigVendor.mk
+
+# Lineage Health HAL (Bypass Charging via /sys/devices/platform/charger/bypass_charger)
+# Polarity: 0 = normal charging enabled, 1 = bypass active (charging stopped)
+SOONG_CONFIG_NAMESPACES += lineage_health
+SOONG_CONFIG_lineage_health += \
+    charging_control_charging_path \
+    charging_control_charging_enabled \
+    charging_control_charging_disabled
+SOONG_CONFIG_lineage_health_charging_control_charging_path := /sys/devices/platform/charger/bypass_charger
+SOONG_CONFIG_lineage_health_charging_control_charging_enabled := 0
+SOONG_CONFIG_lineage_health_charging_control_charging_disabled := 1
