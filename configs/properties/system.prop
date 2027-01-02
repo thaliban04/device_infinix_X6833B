@@ -7,6 +7,11 @@ ro.config.alarm_vol_default=13
 ro.config.media_vol_default=13
 ro.config.system_vol_default=15
 ro.config.vc_call_vol_steps=9
+af.resampler.quality=7
+ro.audio.resampler.quality=7
+audio.deep_buffer.media=true
+audio.safemedia.bypass=false
+audio.safemedia.force=true
 
 # Blur
 ro.sf.blurs_are_expensive=1

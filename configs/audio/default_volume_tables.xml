@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- X6833B Audio Tuning v2.0: Loud Clean Speaker + Smooth IEM/Headset Curve -->
+<volumes>
+    <reference name="FULL_SCALE_VOLUME_CURVE">
+        <point>0,0</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="SILENT_VOLUME_CURVE">
+        <point>0,-9600</point>
+        <point>100,-9600</point>
+    </reference>
+    <reference name="DEFAULT_SYSTEM_VOLUME_CURVE">
+        <point>1,-1600</point>
+        <point>33,-1000</point>
+        <point>66,-500</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_MEDIA_VOLUME_CURVE">
+        <point>1,-3400</point>
+        <point>20,-2200</point>
+        <point>60,-700</point>
+        <point>100,0</point>
+    </reference>
+    <!-- IEM-friendly smooth curve: fine control at low volume, clean 0 dB full-scale at 100% -->
+    <reference name="DEFAULT_DEVICE_CATEGORY_HEADSET_VOLUME_CURVE">
+        <point>1,-4400</point>
+        <point>25,-2800</point>
+        <point>50,-1600</point>
+        <point>75,-700</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_DEVICE_CATEGORY_SPEAKER_VOLUME_CURVE">
+        <point>1,-3000</point>
+        <point>20,-1800</point>
+        <point>60,-500</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_DEVICE_CATEGORY_EARPIECE_VOLUME_CURVE">
+        <point>1,-4200</point>
+        <point>33,-2600</point>
+        <point>66,-1100</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_DEVICE_CATEGORY_EXT_MEDIA_VOLUME_CURVE">
+        <point>1,-5000</point>
+        <point>20,-3200</point>
+        <point>60,-1400</point>
+        <point>100,-500</point>
+    </reference>
+    <reference name="DEFAULT_HEARING_AID_VOLUME_CURVE">
+        <point>1,-12700</point>
+        <point>20,-8000</point>
+        <point>60,-4000</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_NON_MUTABLE_VOLUME_CURVE">
+        <point>0,-3400</point>
+        <point>20,-2200</point>
+        <point>60,-700</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_NON_MUTABLE_HEADSET_VOLUME_CURVE">
+        <point>0,-4400</point>
+        <point>25,-2800</point>
+        <point>50,-1600</point>
+        <point>75,-700</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_NON_MUTABLE_SPEAKER_VOLUME_CURVE">
+        <point>0,-3000</point>
+        <point>20,-1800</point>
+        <point>60,-500</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_NON_MUTABLE_EARPIECE_VOLUME_CURVE">
+        <point>0,-4200</point>
+        <point>33,-2600</point>
+        <point>66,-1100</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_NON_MUTABLE_EXT_VOLUME_CURVE">
+        <point>0,-5000</point>
+        <point>20,-3200</point>
+        <point>60,-1400</point>
+        <point>100,-500</point>
+    </reference>
+    <reference name="DEFAULT_NON_MUTABLE_HEARING_AID_VOLUME_CURVE">
+        <point>0,-12700</point>
+        <point>20,-8000</point>
+        <point>60,-4000</point>
+        <point>100,0</point>
+    </reference>
+</volumes>
